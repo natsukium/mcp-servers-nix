@@ -62,8 +62,6 @@ jobs:
             NIX_UPDATE_FLAGS="--subpackage deps"
           elif [[ "${{ matrix.package }}" == "context7-mcp" ]]; then
             NIX_UPDATE_FLAGS='--version-regex @upstash/context7-mcp@(.*)'
-          elif [[ "${{ matrix.package }}" == "chrome-devtools-mcp" ]]; then
-            NIX_UPDATE_FLAGS='--version-regex chrome-devtools-mcp-v(.*)'
           elif [[ "${{ matrix.package }}" == "mcp-server-everything" ]]; then
             # Stands in for all reference servers, which share one source.
             NIX_UPDATE_FLAGS="--override-filename pkgs/reference/source.nix"
