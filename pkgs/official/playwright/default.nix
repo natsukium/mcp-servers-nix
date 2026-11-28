@@ -7,16 +7,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "playwright-mcp";
-  version = "0.0.85";
+  version = "0.0.86";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "playwright-mcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lzG9ZVoWkGaqpqH4eH1/knfqP8RAu+QYklMUZifvI04=";
+    hash = "sha256-A5JMAsY5f9wxen1u+oVDNQL3l7M+VqSiGnxpkqaX74g=";
   };
 
-  npmDepsHash = "sha256-sco3DK3BMfsNDY2wHw1DjNor4x1R6s/JZExVVhByFgk=";
+  npmDepsHash = "sha256-wU/ePAWr+1snpICE7JJlvFISjzYlphjz6z4GlF+droA=";
 
   dontNpmBuild = true;
 
