@@ -263,7 +263,8 @@ else
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -528,7 +529,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -793,7 +795,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1058,7 +1061,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1323,7 +1327,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1588,7 +1593,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1853,7 +1859,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2118,7 +2125,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2383,7 +2391,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2648,7 +2657,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -3009,7 +3019,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -3298,7 +3309,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -3563,7 +3575,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -3828,7 +3841,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4141,7 +4155,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4406,7 +4421,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4671,7 +4687,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4936,7 +4953,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -5226,7 +5244,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -5539,7 +5558,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -5804,7 +5824,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6069,7 +6090,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6334,7 +6356,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6599,7 +6622,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6864,7 +6888,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7157,7 +7182,8 @@ else
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7422,7 +7448,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7771,7 +7798,8 @@ list of package
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7937,7 +7965,8 @@ HTTP headers for authentication\. Slite’s hosted server uses OAuth
 by default (no headers required); a Slite API key can be supplied
 as a Bearer token instead\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -8130,7 +8159,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -8395,7 +8425,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -8732,7 +8763,8 @@ list of package
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -9039,7 +9071,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 

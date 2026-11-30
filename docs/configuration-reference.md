@@ -66,7 +66,18 @@ programs.some-server = {
 };
 ```
 
-Set the environment variable (`API_TOKEN` in this case) before launching the client. Note that `passwordCommand` only works with `stdio` servers since `http`/`sse` servers are not wrapped.
+Set the environment variable (`API_TOKEN` in this case) before launching the client. The expansion syntax depends on the client, and the example above only works for Claude Code:
+
+| Flavor | Syntax in `headers` | Notes |
+|--------|---------------------|-------|
+| `claude-code` | `${VAR}`, `${VAR:-default}` | |
+| `vscode`, `vscode-workspace` | `${env:VAR}`, `${input:id}` | `inputs` prompt once and store the value securely |
+| `opencode` | `{env:VAR}`, `{file:path}` | |
+| `codex` | none | Use `env_http_headers` (header name to variable name) or `bearer_token_env_var` through `settings.servers.<name>` |
+| `zed` | none | |
+| `claude` | n/a | Remote servers are added in Claude Desktop's Connectors settings, not in the config file |
+
+Note that `passwordCommand` only works with `stdio` servers since `http`/`sse` servers are not wrapped.
 
 ## Flake-Parts Module Options
 

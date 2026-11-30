@@ -80,7 +80,8 @@ let
             HTTP headers for authentication.
             Used with "http" and "sse" transport types.
             For security reasons, do not hardcode credentials in headers.
-            Use variable expansion syntax (e.g., ''${VAR}) supported by the client.
+            Use the client's variable expansion syntax (e.g., ''${VAR} for Claude Code;
+            see docs/configuration-reference.md for other clients).
             Set environment variables before launching the client instead.
           '';
           example = lib.literalExpression ''
