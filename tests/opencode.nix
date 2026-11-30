@@ -1,9 +1,8 @@
-# Test for OpenCode flavor configuration
-# OpenCode uses a different format: "mcp" key, array commands, "type": "local"/"remote"
+# OpenCode V2 places servers under mcp.servers, uses one command array,
+# `environment` instead of `env`, "local"/"remote" types and `disabled`.
 { pkgs }:
 let
-  inherit (import ../lib) mkConfig;
-  # Create a test configuration for OpenCode
+  inherit (import ../lib) evalModule mkConfig;
   testConfig = mkConfig pkgs {
     flavor = "opencode";
     fileName = "opencode.json";
@@ -12,43 +11,78 @@ let
       filesystem = {
         enable = true;
         args = [ "/test/path" ];
+        env.TOKEN = "secret";
       };
       fetch.enable = true;
     };
+
+    settings.servers = {
+      remote-canonical = {
+        url = "https://example.com/mcp";
+        headers.Authorization = "Bearer {env:TOKEN}";
+      };
+      native-local = {
+        type = "local";
+        command = [
+          "npx"
+          "server"
+        ];
+        environment.KEY = "value";
+        timeout.startup = 5000;
+      };
+      native-remote = {
+        type = "remote";
+        url = "https://example.com/mcp";
+        oauth = false;
+      };
+      v1-disabled = {
+        command = "foo";
+        enabled = false;
+      };
+    };
   };
+
+  rejects =
+    server:
+    !(builtins.tryEval (
+      builtins.readFile
+        (evalModule pkgs {
+          flavor = "opencode";
+          settings.servers.conflict = server;
+        }).config.configFile
+    )).success;
 in
 {
   test-opencode-format =
-    pkgs.runCommand "test-opencode-format"
-      {
-        nativeBuildInputs = with pkgs; [ jq ];
-      }
-      ''
-        # Verify the config has the correct OpenCode structure
-        config=$(cat ${testConfig})
+    assert rejects {
+      command = "foo";
+      env.A = "1";
+      environment.B = "2";
+    };
+    assert rejects {
+      command = "foo";
+      enabled = true;
+      disabled = true;
+    };
+    pkgs.runCommand "test-opencode-format" { nativeBuildInputs = [ pkgs.jq ]; } ''
+      c=${testConfig}
+      check() { jq -e "$1" $c > /dev/null || (echo "FAIL: $2" && exit 1); }
 
-        # Check that "mcp" key exists (not "mcpServers")
-        echo "$config" | jq -e '.mcp' > /dev/null || (echo "FAIL: missing 'mcp' key" && exit 1)
+      check '.mcp | keys == ["servers"]' "servers should live under mcp.servers"
+      check '.mcpServers == null' "mcpServers should not be emitted"
 
-        # Check that mcpServers does NOT exist
-        if echo "$config" | jq -e '.mcpServers' > /dev/null 2>&1; then
-          echo "FAIL: should not have 'mcpServers' key"
-          exit 1
-        fi
+      check '.mcp.servers.filesystem.type == "local"' "stdio server should be local"
+      check '.mcp.servers.filesystem.command[-1] == "/test/path"' "args should be appended to the command array"
+      check '.mcp.servers.filesystem.environment == {"TOKEN": "secret"}' "env should be emitted as environment"
+      check '[.mcp.servers[] | has("enabled") or has("env") or has("args")] | any | not' "V1 and canonical keys should not be emitted"
+      check '.mcp.servers.fetch.headers == null' "empty headers should be dropped"
 
-        # Check filesystem server has correct OpenCode format
-        echo "$config" | jq -e '.mcp.filesystem.command | type == "array"' > /dev/null || (echo "FAIL: command should be array" && exit 1)
-        echo "$config" | jq -e '.mcp.filesystem.type == "local"' > /dev/null || (echo "FAIL: type should be 'local'" && exit 1)
-        echo "$config" | jq -e '.mcp.filesystem.enabled == true' > /dev/null || (echo "FAIL: enabled should be true" && exit 1)
+      check '.mcp.servers."remote-canonical" == {"type": "remote", "url": "https://example.com/mcp", "headers": {"Authorization": "Bearer {env:TOKEN}"}}' "url-only server should be remote"
 
-        # Check fetch server exists
-        echo "$config" | jq -e '.mcp.fetch' > /dev/null || (echo "FAIL: missing fetch server" && exit 1)
+      check '.mcp.servers."native-local" == {"type": "local", "command": ["npx", "server"], "environment": {"KEY": "value"}, "timeout": {"startup": 5000}}' "native local entry should pass through"
+      check '.mcp.servers."native-remote".oauth == false' "native keys should pass through"
+      check '.mcp.servers."v1-disabled".disabled == true' "enabled = false should become disabled = true"
 
-        # Check that args are included in command array for filesystem
-        echo "$config" | jq -e '.mcp.filesystem.command | length > 1' > /dev/null || (echo "FAIL: args should be in command array" && exit 1)
-        echo "$config" | jq -e '.mcp.filesystem.command[-1] == "/test/path"' > /dev/null || (echo "FAIL: args not correctly appended" && exit 1)
-
-        echo "All OpenCode format tests passed!"
-        touch $out
-      '';
+      touch $out
+    '';
 }

@@ -86,46 +86,65 @@ let
       ];
     };
 
-  # OpenCode uses: command (array), environment (not env), type "local"/"remote", enabled
-  renderOpenCodeServer = name: server: {
-    server = renderOpenCodeServerV1 name server;
-    warnings = [ ];
-    assertions = [ ];
-  };
-
-  renderOpenCodeServerV1 =
-    _name: server:
+  # OpenCode V2 shape: command is one array, env is `environment`, transport
+  # is "local"/"remote", and servers are enabled unless `disabled` is set.
+  renderOpenCodeServer =
+    name: server:
     let
-      serverType = server.type or null;
-      commandArray =
-        if server ? command && server.command != null then
+      type = server.type or null;
+      isRemote = lib.elem type [
+        "remote"
+        "http"
+        "sse"
+      ];
+      command =
+        if lib.isList (server.command or null) then
+          server.command ++ (server.args or [ ])
+        else if (server.command or null) != null then
           [ server.command ] ++ (server.args or [ ])
         else
-          [ ];
-      opencodeType = if serverType == "stdio" || serverType == null then "local" else "remote";
-      isRemote = serverType == "http" || serverType == "sse";
-      serverEnv = server.env or { };
+          null;
+      native = lib.removeAttrs server [
+        "type"
+        "command"
+        "args"
+        "env"
+        "enabled"
+      ];
     in
-    lib.filterAttrs (k: v: v != null && v != { } && v != [ ]) (
-      {
-        type = opencodeType;
-        enabled = true;
-      }
-      // (
-        if isRemote then
-          {
-            url = server.url or null;
-            headers = server.headers or { };
-          }
-        else
-          {
-            command = commandArray;
-          }
-      )
-      // lib.optionalAttrs (serverEnv != { }) {
-        environment = serverEnv;
-      }
-    );
+    {
+      server =
+        lib.filterAttrs
+          (
+            _: v:
+            !lib.elem v [
+              null
+              { }
+              [ ]
+            ]
+          )
+          (
+            native
+            // {
+              type = if isRemote then "remote" else "local";
+            }
+            // lib.optionalAttrs (!isRemote) { inherit command; }
+            // lib.optionalAttrs (isSet server "env") { environment = server.env; }
+            // lib.optionalAttrs (server ? enabled) { disabled = !server.enabled; }
+          );
+      warnings = [ ];
+      assertions = conflictAssertions name server [
+        {
+          canonical = "env";
+          native = "environment";
+        }
+        {
+          canonical = "enabled";
+          native = "disabled";
+        }
+      ];
+    };
+
 in
 {
   inherit normalizeServer;
@@ -138,7 +157,10 @@ in
       renderServer = renderCodexServer;
     };
     opencode = {
-      keys = [ "mcp" ];
+      keys = [
+        "mcp"
+        "servers"
+      ];
       renderServer = renderOpenCodeServer;
     };
     vscode = passthrough [
