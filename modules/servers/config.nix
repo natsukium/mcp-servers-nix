@@ -60,11 +60,15 @@ in
   config =
     let
       renderer = flavors.${config.flavor};
-      serverConfig = lib.mapAttrs (
+      rendered = lib.mapAttrs (
         name: server: renderer.renderServer name (normalizeServer server)
       ) config.settings.servers;
+      serverConfig = lib.mapAttrs (_: r: r.server) rendered;
     in
     {
+      warnings = lib.concatMap (r: r.warnings) (lib.attrValues rendered);
+      assertions = lib.concatMap (r: r.assertions) (lib.attrValues rendered);
+
       configFile =
         let
           extraConfig = lib.removeAttrs config.settings [ "servers" ];
