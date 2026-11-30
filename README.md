@@ -96,6 +96,7 @@ The output format adapts to the `flavor` option — see [Supported Flavors](#sup
 - [playwright](./modules/servers/playwright.nix)
 - [sequential-thinking](./modules/servers/sequential-thinking.nix)
 - [serena](./modules/servers/serena.nix)
+- [slack](./modules/servers/slack.nix)
 - [slite](./modules/servers/slite.nix)
 - [tavily](./modules/servers/tavily.nix)
 - [terraform](./modules/servers/terraform.nix)
