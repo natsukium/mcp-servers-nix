@@ -56,6 +56,18 @@ let
     };
   };
 
+  renderClaudeDesktopServer = name: server: {
+    inherit server;
+    warnings =
+      lib.optional
+        (lib.elem (server.type or null) [
+          "http"
+          "sse"
+        ])
+        "mcp-servers: ${name}: claude_desktop_config.json only supports local (stdio) servers; add remote servers in Claude Desktop under Settings > Connectors instead.";
+    assertions = [ ];
+  };
+
   renderCodexServer =
     name: server:
     let
@@ -150,7 +162,10 @@ in
   inherit normalizeServer;
 
   flavors = {
-    claude = passthrough [ "mcpServers" ];
+    claude = {
+      keys = [ "mcpServers" ];
+      renderServer = renderClaudeDesktopServer;
+    };
     claude-code = passthrough [ "mcpServers" ];
     codex = {
       keys = [ "mcp_servers" ];
