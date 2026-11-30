@@ -5,7 +5,7 @@
   ...
 }:
 let
-  flavors = import ../../lib/flavors.nix { inherit lib; };
+  inherit (import ../../lib/flavors.nix { inherit lib; }) flavors normalizeServer;
 in
 {
   options = {
@@ -60,7 +60,9 @@ in
   config =
     let
       renderer = flavors.${config.flavor};
-      serverConfig = lib.mapAttrs renderer.renderServer config.settings.servers;
+      serverConfig = lib.mapAttrs (
+        name: server: renderer.renderServer name (normalizeServer server)
+      ) config.settings.servers;
     in
     {
       configFile =

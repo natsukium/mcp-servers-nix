@@ -13,6 +13,7 @@
 let
   mcp-lib = import ../lib;
   cfg = config.mcp-servers;
+  inherit (import ../lib/flavors.nix { inherit lib; }) normalizeServer;
 
   evaluated = mcp-lib.evalModule pkgs {
     inherit (cfg) programs settings;
@@ -31,10 +32,10 @@ let
           inherit (server) command;
         }
         // lib.optionalAttrs (server ? args && server.args != [ ]) {
-          args = map toString server.args;
+          inherit (server) args;
         }
         // lib.optionalAttrs (server ? env && server.env != { }) {
-          env = lib.mapAttrs (_: toString) server.env;
+          inherit (server) env;
         }
         // lib.optionalAttrs (server ? url) {
           inherit (server) url;
@@ -77,6 +78,8 @@ in
   };
 
   config = lib.mkIf (servers != { }) {
-    programs.mcp.servers = lib.mapAttrs transformServer servers;
+    programs.mcp.servers = lib.mapAttrs (
+      name: server: transformServer name (normalizeServer server)
+    ) servers;
   };
 }

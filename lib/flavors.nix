@@ -1,5 +1,28 @@
 { lib }:
 let
+  # toString would render true as "1", which clients read as a different value
+  scalarToString =
+    v:
+    if lib.isBool v then
+      lib.boolToString v
+    else if lib.isInt v || lib.isFloat v then
+      toString v
+    else
+      v;
+
+  normalizeServer =
+    server:
+    server
+    // lib.optionalAttrs ((server.url or null) != null && (server.type or null) == null) {
+      type = "http";
+    }
+    // lib.optionalAttrs (server ? args && lib.isList server.args) {
+      args = map scalarToString server.args;
+    }
+    // lib.optionalAttrs (server ? env && lib.isAttrs server.env) {
+      env = lib.mapAttrs (_: scalarToString) server.env;
+    };
+
   passthrough = keys: {
     inherit keys;
     renderServer = _name: server: server;
@@ -41,17 +64,21 @@ let
     );
 in
 {
-  claude = passthrough [ "mcpServers" ];
-  claude-code = passthrough [ "mcpServers" ];
-  codex = passthrough [ "mcp_servers" ];
-  opencode = {
-    keys = [ "mcp" ];
-    renderServer = renderOpenCodeServer;
+  inherit normalizeServer;
+
+  flavors = {
+    claude = passthrough [ "mcpServers" ];
+    claude-code = passthrough [ "mcpServers" ];
+    codex = passthrough [ "mcp_servers" ];
+    opencode = {
+      keys = [ "mcp" ];
+      renderServer = renderOpenCodeServer;
+    };
+    vscode = passthrough [
+      "mcp"
+      "servers"
+    ];
+    vscode-workspace = passthrough [ "servers" ];
+    zed = passthrough [ "context_servers" ];
   };
-  vscode = passthrough [
-    "mcp"
-    "servers"
-  ];
-  vscode-workspace = passthrough [ "servers" ];
-  zed = passthrough [ "context_servers" ];
 }
