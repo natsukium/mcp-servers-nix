@@ -61,6 +61,13 @@ let
     };
   };
 
+  oauthDropped = evalDevenvModule {
+    settings.servers.remote = {
+      url = "https://example.com/mcp";
+      oauth.clientId = "x";
+    };
+  };
+
   sseMapping = evalDevenvModule {
     settings = {
       servers.my-sse-server = {
@@ -106,6 +113,12 @@ in
         echo "All coercion devenv module tests passed!"
         touch $out
       '';
+
+  # Verify oauth is dropped because devenv's claude.code.mcpServers has no OAuth option
+  test-devenv-module-oauth-dropped =
+    assert !(oauthDropped.config.claude.code.mcpServers.remote ? oauth);
+    assert oauthDropped.config.claude.code.mcpServers.remote.url == "https://example.com/mcp";
+    pkgs.runCommand "test-devenv-module-oauth-dropped" { } "touch $out";
 
   # Verify SSE type is mapped to HTTP and URL is preserved
   test-devenv-module-sse-mapping =
