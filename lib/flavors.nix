@@ -163,10 +163,7 @@ in
       ];
       renderServer = renderOpenCodeServer;
     };
-    vscode = passthrough [
-      "mcp"
-      "servers"
-    ];
+    vscode = passthrough [ "servers" ];
     vscode-workspace = passthrough [ "servers" ];
     zed = passthrough [ "context_servers" ];
   };

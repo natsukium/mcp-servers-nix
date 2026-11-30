@@ -62,10 +62,10 @@ The output format adapts to the `flavor` option — see [Supported Flavors](#sup
 |--------|-----|-------------|--------|
 | `claude` | `mcpServers` | `claude_desktop_config.json` | Claude Desktop |
 | `claude-code` | `mcpServers` | `.mcp.json` | Claude Code |
-| `vscode` | `mcp.servers` | `settings.json` | VS Code |
+| `vscode` | `servers` | `<User>/mcp.json` | VS Code (user profile) |
 | `vscode-workspace` | `servers` | `.vscode/mcp.json` | VS Code (workspace) |
 | `codex` | `mcp_servers` | `.mcp.toml` | Codex CLI |
-| `opencode` | `mcp` | `opencode.json` | OpenCode |
+| `opencode` | `mcp.servers` | `opencode.json` | OpenCode |
 | `zed` | `context_servers` | (varies) | Zed |
 
 ## Available Modules

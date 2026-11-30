@@ -23,7 +23,7 @@ programs.github = {
 
 The `.env` file should contain `KEY=VALUE` pairs, one per line. Lines starting with `#` are treated as comments.
 
-When `flavor` is set to `"vscode"`, the env file path is passed directly to VS Code as a parameter. For all other flavors, the package is wrapped with a script that exports the variables before launching.
+When `flavor` is `"vscode"` or `"vscode-workspace"`, the env file path is passed directly to VS Code as a parameter. For all other flavors, the package is wrapped with a script that exports the variables before launching.
 
 ### passwordCommand
 

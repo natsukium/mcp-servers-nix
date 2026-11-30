@@ -29,8 +29,8 @@ in
         - "claude": Standard Claude Desktop configuration format using "mcpServers" key
         - "claude-code": Claude Code configuration format using "mcpServers" key
         - "codex": Codex CLI configuration format using "mcp_servers" key
-        - "opencode": OpenCode configuration format using "mcp" key with command as array
-        - "vscode": VSCode global configuration format using "mcp.servers" keys
+        - "opencode": OpenCode configuration format using "mcp.servers" keys with command as array
+        - "vscode": VSCode user profile mcp.json format with top-level "servers" key
         - "vscode-workspace": VSCode workspace configuration format with top-level "servers" key,
         - "zed": Zed configuration format with top-level "context_servers" key,
       '';
