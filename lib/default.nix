@@ -88,6 +88,7 @@ let
             { Authorization = "Bearer \''${API_TOKEN}"; }
           '';
         };
+        oauth = import ./oauth-option.nix { inherit lib; };
         envFile = lib.mkOption {
           type = lib.types.nullOr lib.types.path;
           default = null;
@@ -165,6 +166,7 @@ let
                 type
                 url
                 ;
+              oauth = lib.filterAttrs (_: v: v != null && v != [ ]) cfg.oauth;
             }
             // lib.optionalAttrs passEnvFile { inherit (cfg) envFile; }
           );
