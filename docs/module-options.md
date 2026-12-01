@@ -11537,6 +11537,191 @@ null
 
 
 
+## programs\.slack\.enable
+
+
+
+Whether to enable Slack’s hosted MCP server\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slack\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slack.nix)
+
+
+
+## programs\.slack\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slack\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slack.nix)
+
+
+
+## programs\.slack\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slack\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slack.nix)
+
+
+
+## programs\.slack\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slack\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slack.nix)
+
+
+
+## programs\.slack\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slack\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slack.nix)
+
+
+
+## programs\.slack\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slack\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slack.nix)
+
+
+
+## programs\.slack\.url
+
+
+
+URL of the Slack MCP server\.
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"https://mcp.slack.com/mcp"
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slack\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slack.nix)
+
+
+
 ## programs\.slite\.enable
 
 
