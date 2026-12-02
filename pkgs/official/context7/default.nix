@@ -12,13 +12,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "context7-mcp";
-  version = "4.9.1";
+  version = "4.9.2";
 
   src = fetchFromGitHub {
     owner = "upstash";
     repo = "context7";
     tag = "@upstash/context7-mcp@${finalAttrs.version}";
-    hash = "sha256-DXSZ3EVEHiOtBzPdICj28WbdwNKMa+UbOd8H4Ym72T8=";
+    hash = "sha256-QGKWvdPpYVg2p8y05Q2h3AspdDvdSWui2WV4JelJ/cg=";
   };
 
   pnpmWorkspaces = [ "@upstash/context7-mcp" ];
