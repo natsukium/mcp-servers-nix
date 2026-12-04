@@ -9,13 +9,13 @@
 }:
 
 let
-  version = "0.39.2";
+  version = "0.39.4";
 
   src = fetchFromGitHub {
     owner = "freee";
     repo = "freee-mcp";
     tag = "v${version}";
-    hash = "sha256-Mx/ZAEGViGh7NFxlv4VHqNc9mj1t4LMc0u6XwWdm6rY=";
+    hash = "sha256-MABbSUrkiBbcrkJhJDouPDkwT4LN6tMmFZBrNmpw4nk=";
   };
 
   deps = stdenvNoCC.mkDerivation {
@@ -41,7 +41,7 @@ let
       runHook postInstall
     '';
 
-    outputHash = "sha256-2vUqaCWKs4aABAaR+8H5YOJqrRgox67+6Y3L2bHgpIU=";
+    outputHash = "sha256-UdEkVSRBLkWE6HBXh0QmYSsmNyRmQmCHpZRL984Q3WU=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
