@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "esa-mcp-server";
-  version = "0.15.2";
+  version = "0.15.3";
 
   src = fetchFromGitHub {
     owner = "esaio";
     repo = "esa-mcp-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zRw3nDB1nS8httq8edRVFZ11/6H7qOlsS+mKFUoCH0s=";
+    hash = "sha256-LUBbu4kFEc53ph1342N6cuuqd3Bshg2XTFGAm/6BsLM=";
   };
 
-  npmDepsHash = "sha256-0Hz2CJbK/RcHyrk8ba+vdf8YRyXmM2WF3satZ3BmmbY=";
+  npmDepsHash = "sha256-eiqNejnsIw2aX20/ld7Ff8baeRWbEMsIzuWk5uIt+rI=";
 
   meta = {
     description = "Official MCP server for esa.io";
