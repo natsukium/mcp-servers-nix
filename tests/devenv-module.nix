@@ -96,11 +96,11 @@ in
 
         echo "$config" | jq -e '.filesystem.args | all(type == "string")' > /dev/null || (echo "FAIL: all args should be strings" && exit 1)
         echo "$config" | jq -e '.filesystem.args[1] == "8080"' > /dev/null || (echo "FAIL: int arg should be coerced to string" && exit 1)
-        echo "$config" | jq -e '.filesystem.args[2] == "1"' > /dev/null || (echo "FAIL: bool arg should be coerced to string" && exit 1)
+        echo "$config" | jq -e '.filesystem.args[2] == "true"' > /dev/null || (echo "FAIL: bool arg should be coerced to string" && exit 1)
 
         echo "$config" | jq -e '.filesystem.env | to_entries | all(.value | type == "string")' > /dev/null || (echo "FAIL: all env values should be strings" && exit 1)
         echo "$config" | jq -e '.filesystem.env.PORT == "3000"' > /dev/null || (echo "FAIL: int env should be coerced to string" && exit 1)
-        echo "$config" | jq -e '.filesystem.env.DEBUG == "1"' > /dev/null || (echo "FAIL: bool env should be coerced to string" && exit 1)
+        echo "$config" | jq -e '.filesystem.env.DEBUG == "true"' > /dev/null || (echo "FAIL: bool env should be coerced to string" && exit 1)
         echo "$config" | jq -e '.filesystem.env.NAME == "test"' > /dev/null || (echo "FAIL: string env should pass through" && exit 1)
 
         echo "All coercion devenv module tests passed!"
