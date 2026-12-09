@@ -9,7 +9,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "chrome-devtools-mcp";
-  version = "1.15.0";
+  version = "1.16.0";
 
   # Building from source needs devtools-frontend's gclient DEPS (Chromium's
   # build/, buildtools, and CIPD-hosted gn, ninja, node and cpython3), which
@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # GN-built output with every runtime dependency already vendored.
   src = fetchzip {
     url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-${finalAttrs.version}.tgz";
-    hash = "sha256-GDxK+3abB6yl3Z7N6cbpUYRXJyumqxEGo0eKI/e0afY=";
+    hash = "sha256-VeFe66iwIRPcJLBoTnj6T2Mj4oBHZ/FQT1rMqb4QeYE=";
   };
 
   nativeBuildInputs = [ makeBinaryWrapper ];
