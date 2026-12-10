@@ -64,7 +64,11 @@ jobs:
             NIX_UPDATE_FLAGS='--version-regex @upstash/context7-mcp@(.*)'
           elif [[ "${{ matrix.package }}" == "mcp-server-everything" ]]; then
             # Stands in for all reference servers, which share one source.
-            NIX_UPDATE_FLAGS="--override-filename pkgs/reference/source.nix"
+            # The old date-style tags (2026.8.31) sort above the current vX.Y.Z ones.
+            NIX_UPDATE_FLAGS="--override-filename pkgs/reference/source.nix --version-regex v(.*)"
+          elif [[ "${{ matrix.package }}" == "playwright-mcp" ]]; then
+            # The release feed lists an untagged-<hash> draft that sorts above real tags.
+            NIX_UPDATE_FLAGS='--version-regex v(.*)'
           else
             NIX_UPDATE_FLAGS=""
           fi
