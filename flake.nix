@@ -55,7 +55,16 @@
       );
 
       checks = lib.foldr (x: acc: lib.recursiveUpdate x acc) { } [
-        (forAllSystems (system: import ./tests { pkgs = import nixpkgs { inherit system; }; }))
+        (forAllSystems (
+          system:
+          import ./tests {
+            pkgs = import nixpkgs {
+              inherit system;
+              # claude-code, used by the client smoke tests, is unfree
+              config.allowUnfree = true;
+            };
+          }
+        ))
         (forAllSystems (
           system:
           import ./examples {

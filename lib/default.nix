@@ -80,7 +80,8 @@ let
             HTTP headers for authentication.
             Used with "http" and "sse" transport types.
             For security reasons, do not hardcode credentials in headers.
-            Use variable expansion syntax (e.g., ''${VAR}) supported by the client.
+            Use the client's variable expansion syntax (e.g., ''${VAR} for Claude Code;
+            see docs/configuration-reference.md for other clients).
             Set environment variables before launching the client instead.
           '';
           example = lib.literalExpression ''
@@ -92,7 +93,7 @@ let
           default = null;
           description = ''
             Path to an .env from which to load additional environment variables.
-            When flavor is set to 'vscode', the environment file is passed directly as a parameter instead of wrapping by default.
+            When flavor is 'vscode' or 'vscode-workspace', the environment file is passed directly as a parameter instead of wrapping by default.
           '';
         };
         passwordCommand = lib.mkOption {
@@ -124,7 +125,11 @@ let
 
       config.settings.servers =
         let
-          exportEnvFile = (cfg.envFile != null) && (config.flavor != "vscode");
+          passEnvFile = lib.elem config.flavor [
+            "vscode"
+            "vscode-workspace"
+          ];
+          exportEnvFile = (cfg.envFile != null) && !passEnvFile;
           exportPasswordCommand = cfg.passwordCommand != null;
           doWrap = exportEnvFile || exportPasswordCommand;
           mkExportCommand = source: ''
@@ -161,7 +166,7 @@ let
                 url
                 ;
             }
-            // lib.optionalAttrs (config.flavor == "vscode") { inherit (cfg) envFile; }
+            // lib.optionalAttrs passEnvFile { inherit (cfg) envFile; }
           );
         };
     };

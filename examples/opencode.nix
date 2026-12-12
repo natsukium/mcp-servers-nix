@@ -2,11 +2,11 @@
 # Generates ~/.config/opencode/opencode.json format
 #
 # OpenCode MCP format differences from Claude:
-# - Root key: "mcp" (not "mcpServers")
+# - Servers live under "mcp.servers" (not "mcpServers")
 # - command: array including args (not separate command + args)
 # - environment: (not "env")
 # - type: "local" or "remote" (not "stdio"/"http"/"sse")
-# - enabled: boolean field
+# - disabled: boolean field, servers are enabled by default
 #
 # Usage: nix-build examples/opencode.nix
 # Result will contain opencode.json
