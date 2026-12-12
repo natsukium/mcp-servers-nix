@@ -2509,6 +2509,100 @@ null
 
 
 
+## programs\.floo\.enable
+
+
+
+Whether to enable floo\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/floo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/floo.nix)
+
+
+
+## programs\.floo\.headers
+
+
+
+HTTP headers for authentication\. Floo’s hosted server uses OAuth
+by default (no headers required); a Floo API key can be supplied
+as a Bearer token instead\.
+For security reasons, do not hardcode credentials in headers\.
+Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Set environment variables before launching the client instead\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{ Authorization = "Bearer \${FLOO_KEY}"; }
+
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/floo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/floo.nix)
+
+
+
+## programs\.floo\.url
+
+
+
+URL of the Floo MCP server\.
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"https://api.getfloo.com/mcp"
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/floo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/floo.nix)
+
+
+
 ## programs\.fluxcd-operator\.enable
 
 
