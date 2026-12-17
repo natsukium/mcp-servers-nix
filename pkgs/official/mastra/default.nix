@@ -13,13 +13,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mastra-mcp-docs-server";
-  version = "1.4.1";
+  version = "1.4.2";
 
   src = fetchFromGitHub {
     owner = "mastra-ai";
     repo = "mastra";
     tag = "@mastra/mcp-docs-server@${finalAttrs.version}";
-    hash = "sha256-BE57RRcVZtf37jFmeftJoCOrqp7Bp872mgg13AZfuzA=";
+    hash = "sha256-1HD3D8T1ZfTsGXDtZfnk/up9nKv1tPhF5HdbI82ARRE=";
   };
 
   # With the global virtual store, node_modules links point into the pnpm
@@ -40,7 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-G61akxI79zPFLKy29yBsBozvaR9CRyJUO/mu0jDIhlE=";
+    hash = "sha256-2kfnFLi2fCfnjWri1sdPFMVBzTam2aSYPttyKVDoC3o=";
   };
 
   nativeBuildInputs = [
@@ -105,7 +105,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # generated output for the same version.
     docs = fetchzip {
       url = "https://registry.npmjs.org/@mastra/mcp-docs-server/-/mcp-docs-server-${finalAttrs.version}.tgz";
-      hash = "sha256-ZmVW/yNC2fsN3OWjVjRTq7d8UuaNuNKzXl9pdHAyWD0=";
+      hash = "sha256-OfSI8De2Tfb3yWXqrvw98qLCRr3hZRPG8ERVlgQsD2s=";
     };
   };
 
