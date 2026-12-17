@@ -1,4 +1,8 @@
-{ callPackage, python3Packages }:
+{
+  callPackage,
+  git,
+  python3Packages,
+}:
 callPackage ./generic-python.nix {
   service = "git";
   dependencies = with python3Packages; [
@@ -7,10 +11,13 @@ callPackage ./generic-python.nix {
     mcp
     pydantic
   ];
-  nativeCheckInputs = with python3Packages; [
+  nativeCheckInputs = [
+    git
+  ]
+  ++ (with python3Packages; [
     pytest-asyncio
     pytestCheckHook
-  ];
+  ]);
   disabledTests = [
     # nixpkgs' gitpython runs git by its store path, so the cmdline no longer
     # starts with a bare `git`.

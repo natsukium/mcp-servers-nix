@@ -5,7 +5,7 @@ let
   inherit (pkgs) lib;
   mcp-servers = import ../. { inherit pkgs; };
   config = mcp-servers.lib.mkConfig pkgs {
-    fileName = "settings.json";
+    fileName = "mcp.json";
     flavor = "vscode";
     programs = {
       github = {
@@ -29,6 +29,6 @@ in
 pkgs.writeShellScriptBin "vscode-with-mcp" ''
   dir="/tmp/mcp-servers-nix-vscode"
   ${pkgs.coreutils}/bin/mkdir -p "$dir/User"
-  cat ${config} > "$dir/User/settings.json"
+  cat ${config} > "$dir/User/mcp.json"
   ${lib.getExe pkgs.vscode} --user-data-dir "$dir" "$@"
 ''

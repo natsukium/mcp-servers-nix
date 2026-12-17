@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "mcp-gsheets";
-  version = "1.11.1";
+  version = "1.11.2";
 
   src = fetchFromGitHub {
     owner = "freema";
     repo = "mcp-gsheets";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rQ+EQjRiEqXX5cQaDjuNdtbRZsZQ60LFowRGx06TB1I=";
+    hash = "sha256-47ipcshXqjxJuzb0799mv9+elBPS9e9Bu3Zjv+mmtU4=";
   };
 
-  npmDepsHash = "sha256-bQJthtkOprC3XHKVMmIrrIuthctkUmTr3UNZw5F9Bzw=";
+  npmDepsHash = "sha256-pCFx2scmhxq5V/xL77X4a4p7mtHbWgh/ShP0BAzMMqU=";
 
   # `npm run build` (tsup) bundles src into dist/, keeping googleapis and the
   # google-auth stack external, so the pruned production node_modules is kept

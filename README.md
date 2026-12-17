@@ -62,10 +62,10 @@ The output format adapts to the `flavor` option — see [Supported Flavors](#sup
 |--------|-----|-------------|--------|
 | `claude` | `mcpServers` | `claude_desktop_config.json` | Claude Desktop |
 | `claude-code` | `mcpServers` | `.mcp.json` | Claude Code |
-| `vscode` | `mcp.servers` | `settings.json` | VS Code |
+| `vscode` | `servers` | `<User>/mcp.json` | VS Code (user profile) |
 | `vscode-workspace` | `servers` | `.vscode/mcp.json` | VS Code (workspace) |
 | `codex` | `mcp_servers` | `.mcp.toml` | Codex CLI |
-| `opencode` | `mcp` | `opencode.json` | OpenCode |
+| `opencode` | `mcp.servers` | `opencode.json` | OpenCode |
 | `zed` | `context_servers` | (varies) | Zed |
 
 ## Available Modules
@@ -80,16 +80,21 @@ The output format adapts to the `flavor` option — see [Supported Flavors](#sup
 - [everything](./modules/servers/everything.nix)
 - [fetch](./modules/servers/fetch.nix)
 - [filesystem](./modules/servers/filesystem.nix)
+- [fluxcd-operator](./modules/servers/fluxcd-operator.nix)
+- [forgejo](./modules/servers/forgejo.nix)
 - [freee](./modules/servers/freee.nix)
 - [git](./modules/servers/git.nix)
+- [gitea](./modules/servers/gitea.nix)
 - [github](./modules/servers/github.nix)
 - [grafana](./modules/servers/grafana.nix)
 - [home-assistant](./modules/servers/home-assistant.nix)
+- [k8s](./modules/servers/k8s.nix)
 - [mastra](./modules/servers/mastra.nix)
 - [memory](./modules/servers/memory.nix)
 - [netdata](./modules/servers/netdata.nix)
 - [nixos](./modules/servers/nixos.nix)
 - [notion](./modules/servers/notion.nix)
+- [perplexity](./modules/servers/perplexity.nix)
 - [playwright](./modules/servers/playwright.nix)
 - [sequential-thinking](./modules/servers/sequential-thinking.nix)
 - [serena](./modules/servers/serena.nix)
