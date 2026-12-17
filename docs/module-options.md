@@ -45,8 +45,8 @@ Configuration file type\.
  - “claude”: Standard Claude Desktop configuration format using “mcpServers” key
  - “claude-code”: Claude Code configuration format using “mcpServers” key
  - “codex”: Codex CLI configuration format using “mcp_servers” key
- - “opencode”: OpenCode configuration format using “mcp” key with command as array
- - “vscode”: VSCode global configuration format using “mcp\.servers” keys
+ - “opencode”: OpenCode configuration format using “mcp\.servers” keys with command as array
+ - “vscode”: VSCode user profile mcp\.json format with top-level “servers” key
  - “vscode-workspace”: VSCode workspace configuration format with top-level “servers” key,
  - “zed”: Zed configuration format with top-level “context_servers” key,
 
@@ -204,7 +204,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -263,7 +263,8 @@ else
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -501,7 +502,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -528,7 +529,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -766,7 +768,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -793,7 +795,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1031,7 +1034,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -1058,7 +1061,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1296,7 +1300,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -1323,7 +1327,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1561,7 +1566,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -1588,7 +1593,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1826,7 +1832,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -1853,7 +1859,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2091,7 +2098,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -2118,7 +2125,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2356,7 +2364,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -2383,7 +2391,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2621,7 +2630,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -2648,7 +2657,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2982,7 +2992,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -3009,7 +3019,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -3271,7 +3282,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -3298,7 +3309,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -3536,7 +3548,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -3563,7 +3575,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -3801,7 +3814,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -3828,7 +3841,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4114,7 +4128,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -4141,7 +4155,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4379,7 +4394,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -4406,7 +4421,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4644,7 +4660,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -4671,7 +4687,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -4909,7 +4926,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -4936,7 +4953,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -5199,7 +5217,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -5226,7 +5244,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -5512,7 +5531,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -5539,7 +5558,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -5777,7 +5797,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -5804,7 +5824,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6042,7 +6063,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -6069,7 +6090,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6307,7 +6329,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -6334,7 +6356,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6572,7 +6595,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -6599,7 +6622,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -6837,7 +6861,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -6864,7 +6888,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7102,7 +7127,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -7157,7 +7182,8 @@ else
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7395,7 +7421,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -7422,7 +7448,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7710,7 +7737,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -7771,7 +7798,8 @@ list of package
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -7937,7 +7965,8 @@ HTTP headers for authentication\. Slite’s hosted server uses OAuth
 by default (no headers required); a Slite API key can be supplied
 as a Bearer token instead\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -8103,7 +8132,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -8130,7 +8159,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -8368,7 +8398,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -8395,7 +8425,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -8667,7 +8698,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -8732,7 +8763,8 @@ list of package
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -9012,7 +9044,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -9039,7 +9071,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 

@@ -52,6 +52,21 @@ let
     };
   };
 
+  coercion = evalHomeManagerModule {
+    programs.filesystem = {
+      enable = true;
+      args = [
+        8080
+        true
+        false
+      ];
+      env = {
+        PORT = 3000;
+        DEBUG = true;
+      };
+    };
+  };
+
   empty = evalHomeManagerModule { };
 
   mcpNotForced = evalHomeManagerModule {
@@ -94,6 +109,18 @@ in
         fi
 
         echo "All type-removal home-manager module tests passed!"
+        touch $out
+      '';
+
+  # Verify bool/int args and env values become strings, with booleans as true/false
+  test-home-manager-module-coercion =
+    pkgs.runCommand "test-home-manager-module-coercion" { nativeBuildInputs = [ pkgs.jq ]; }
+      ''
+        config='${builtins.toJSON coercion.config.programs.mcp.servers}'
+
+        echo "$config" | jq -e '.filesystem.args == ["8080", "true", "false"]' > /dev/null || (echo "FAIL: args should be stringified with booleans as true/false" && exit 1)
+        echo "$config" | jq -e '.filesystem.env == {"PORT": "3000", "DEBUG": "true"}' > /dev/null || (echo "FAIL: env values should be stringified with booleans as true/false" && exit 1)
+
         touch $out
       '';
 
