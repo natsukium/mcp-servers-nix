@@ -204,7 +204,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -231,7 +231,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -1350,7 +1351,7 @@ attribute set of (boolean or signed integer or string)
 
 
 Path to an \.env from which to load additional environment variables\.
-When flavor is set to ‘vscode’, the environment file is passed directly as a parameter instead of wrapping by default\.
+When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
 
 
 
@@ -1377,7 +1378,8 @@ null
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
 For security reasons, do not hardcode credentials in headers\.
-Use variable expansion syntax (e\.g\., ${VAR}) supported by the client\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
 Set environment variables before launching the client instead\.
 
 
@@ -2941,6 +2943,8 @@ attribute set of (boolean or signed integer or string)
 
 
 ## programs\.filesystem\.envFile
+
+
 
 Path to an \.env from which to load additional environment variables\.
 When flavor is ‘vscode’ or ‘vscode-workspace’, the environment file is passed directly as a parameter instead of wrapping by default\.
@@ -7195,6 +7199,8 @@ null
 
 
 ## programs\.notion\.headers
+
+
 
 HTTP headers for authentication\.
 Used with “http” and “sse” transport types\.
