@@ -79,6 +79,37 @@ Set the environment variable (`API_TOKEN` in this case) before launching the cli
 
 Note that `passwordCommand` only works with `stdio` servers since `http`/`sse` servers are not wrapped.
 
+### OAuth Client Settings
+
+Most hosted MCP servers register clients automatically and need nothing beyond `url`. Servers whose authorization server does not (Slack, GitHub, Asana, Box, HubSpot, Google Cloud, Microsoft Entra ID) need a pre-registered client ID, and usually a callback port that matches the redirect URI registered for it:
+
+```nix
+programs.some-server = {
+  enable = true;
+  type = "http";
+  url = "https://mcp.example.com/mcp";
+  oauth = {
+    clientId = "1234.5678";
+    callbackPort = 3118;
+  };
+};
+```
+
+The same `oauth` attribute set works in `settings.servers.<name>`. Each client supports a different subset; unsupported settings are dropped with an evaluation warning:
+
+| Flavor | `clientId` | `callbackPort` | `scopes` | `authServerMetadataUrl` |
+|--------|:-:|:-:|:-:|:-:|
+| `claude-code` | ✓ | ✓ | ✓ | ✓ |
+| `opencode` | ✓ | ✓ | ✓ | ✓ |
+| `codex` | ✓ | ✓ | ✓ | |
+| `vscode`, `vscode-workspace` | ✓ | | | |
+| `zed` | ✓ (required) | | | |
+| `claude` | | | | |
+
+There is no option for a client secret, because it would be written to the world-readable Nix store. Enter it through the client: `claude mcp add --client-secret` (Claude Code), the "Set Client Secret" CodeLens in `mcp.json` (VS Code), or the prompt Zed shows on first connection. Codex and opencode only read secrets from their config files.
+
+The home-manager and devenv modules do not pass `oauth` through and warn when it is set.
+
 ## Flake-Parts Module Options
 
 The [flake-parts](https://flake.parts/) module (`flakeModule`) provides options under `perSystem.mcp-servers`. These are separate from the core module options — they orchestrate multi-flavor configuration and development shell setup.

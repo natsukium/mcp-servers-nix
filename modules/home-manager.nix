@@ -79,7 +79,10 @@ in
 
   config = lib.mkIf (servers != { }) {
     programs.mcp.servers = lib.mapAttrs (
-      name: server: transformServer name (normalizeServer server)
+      name: server:
+      lib.warnIf ((server.oauth or { }) != { })
+        "mcp-servers: ${name}: oauth is not passed to programs.mcp.servers because each home-manager program expects its own OAuth keys; set it in that program's MCP options instead."
+        (transformServer name (normalizeServer server))
     ) servers;
   };
 }
