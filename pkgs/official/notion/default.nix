@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "notion-mcp-server";
-  version = "2.5.2";
+  version = "2.7.0";
 
   src = fetchFromGitHub {
     owner = "makenotion";
     repo = "notion-mcp-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ioZjtjf00/N3SRV8WEG7NuDVjrZXAcNr8OnUA/PkUpY=";
+    hash = "sha256-ojTxuC5VGOD3lZ01i5PMI6956TStZjs2VhBXE58RVSU=";
   };
 
-  npmDepsHash = "sha256-VPmRy8uaKeiSTAvwDceupcHC7tIS7p3Xi8vnvQcE9SM=";
+  npmDepsHash = "sha256-LbYBizzsr6O8GxfqWOM2ca1+Qg3Zdx0x49dpyv//a0A=";
 
   meta = {
     description = "Official Notion MCP Server";
