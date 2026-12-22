@@ -12,13 +12,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "context7-mcp";
-  version = "4.9.15";
+  version = "4.9.19";
 
   src = fetchFromGitHub {
     owner = "upstash";
     repo = "context7";
     tag = "@upstash/context7-mcp@${finalAttrs.version}";
-    hash = "sha256-cn+FIVuD1yg/xPCouG61AFuKzcKVUrj9KEC9/XmdA0A=";
+    hash = "sha256-zy7hpO7jr0679eMns0NxPMiZLbdxZzwnz6rbThNbsHY=";
   };
 
   pnpmWorkspaces = [ "@upstash/context7-mcp" ];
@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_10;
     fetcherVersion = 3;
-    hash = "sha256-LTMAkYfflb6jyjUu/gEgR3PyqYhXeiEQac2nlaQ8nHA=";
+    hash = "sha256-hkwxI+aW1+HUgIW1kXbjO4M4q3vQXSg+vPnx8L3Fg6M=";
   };
 
   nativeBuildInputs = [
