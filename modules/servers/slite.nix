@@ -60,6 +60,8 @@ in
       '';
     };
 
+    oauth = import ../../lib/oauth-option.nix { inherit lib; };
+
     headers = lib.mkOption {
       type = with lib.types; attrsOf str;
       default = { };
@@ -82,6 +84,7 @@ in
     slite = {
       type = "http";
       inherit (cfg) url headers;
+      oauth = lib.filterAttrs (_: v: v != null && v != [ ]) cfg.oauth;
     };
   };
 }

@@ -67,6 +67,13 @@ let
     };
   };
 
+  oauthDropped = evalHomeManagerModule {
+    settings.servers.remote = {
+      url = "https://example.com/mcp";
+      oauth.clientId = "x";
+    };
+  };
+
   empty = evalHomeManagerModule { };
 
   mcpNotForced = evalHomeManagerModule {
@@ -123,6 +130,12 @@ in
 
         touch $out
       '';
+
+  # Verify oauth is not passed to programs.mcp.servers, whose consumers expect different OAuth keys
+  test-home-manager-module-oauth-dropped =
+    assert !(oauthDropped.config.programs.mcp.servers.remote ? oauth);
+    assert oauthDropped.config.programs.mcp.servers.remote.url == "https://example.com/mcp";
+    pkgs.runCommand "test-home-manager-module-oauth-dropped" { } "touch $out";
 
   # Verify empty config does not set programs.mcp.enable
   test-home-manager-module-empty = pkgs.runCommand "test-home-manager-module-empty" { } ''
