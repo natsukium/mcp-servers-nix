@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "nd-mcp";
-  version = "2.13.1";
+  version = "2.13.2";
 
   src = fetchFromGitHub {
     owner = "netdata";
     repo = "netdata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Em7beEjExpRjVNsFmnMaSTJj+wl2uJc+U0wzu1UhhHU=";
+    hash = "sha256-f4Xb3+O9mAzfiy2Z5gtqUSu9VX2U9MBbmw8uFIb+BjY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src/web/mcp/bridges/stdio-golang";
