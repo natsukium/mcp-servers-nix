@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "deepl-mcp-server";
-  version = "1.3.16";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "DeepLcom";
     repo = "deepl-mcp-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CzkRFNFH/89hPGFJ6GBhDaFgxT7VY3zDdte5U7BAZJo=";
+    hash = "sha256-LAxPWyyFo5m6k8bFS/3Gett8F50abK+dYfLCW1cP/HY=";
   };
 
-  npmDepsHash = "sha256-Xd2DKUtVmfnwDORoXLH8FK762ATIkK3BqB3wfErux0Q=";
+  npmDepsHash = "sha256-YmqQzrngY0qjJ9pxhY2ca0ZWW8ZKPadw7T5EAoXIwIQ=";
 
   dontNpmBuild = true;
 
