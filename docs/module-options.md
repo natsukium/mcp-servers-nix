@@ -294,6 +294,135 @@ attribute set of string
 
 
 
+## programs\.chrome-devtools\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chrome-devtools\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chrome-devtools.nix)
+
+
+
+## programs\.chrome-devtools\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chrome-devtools\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chrome-devtools.nix)
+
+
+
+## programs\.chrome-devtools\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chrome-devtools\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chrome-devtools.nix)
+
+
+
+## programs\.chrome-devtools\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chrome-devtools\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chrome-devtools.nix)
+
+
+
+## programs\.chrome-devtools\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chrome-devtools\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chrome-devtools.nix)
+
+
+
 ## programs\.chrome-devtools\.passwordCommand
 
 
@@ -553,6 +682,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/clickup\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/clickup.nix)
+
+
+
+## programs\.clickup\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/clickup\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/clickup.nix)
+
+
+
+## programs\.clickup\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/clickup\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/clickup.nix)
+
+
+
+## programs\.clickup\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/clickup\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/clickup.nix)
+
+
+
+## programs\.clickup\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/clickup\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/clickup.nix)
+
+
+
+## programs\.clickup\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -826,6 +1084,135 @@ attribute set of string
 
 
 
+## programs\.codex\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/codex\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/codex.nix)
+
+
+
+## programs\.codex\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/codex\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/codex.nix)
+
+
+
+## programs\.codex\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/codex\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/codex.nix)
+
+
+
+## programs\.codex\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/codex\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/codex.nix)
+
+
+
+## programs\.codex\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/codex\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/codex.nix)
+
+
+
 ## programs\.codex\.passwordCommand
 
 
@@ -1085,6 +1472,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/context7\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/context7.nix)
+
+
+
+## programs\.context7\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/context7\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/context7.nix)
+
+
+
+## programs\.context7\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/context7\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/context7.nix)
+
+
+
+## programs\.context7\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/context7\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/context7.nix)
+
+
+
+## programs\.context7\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/context7\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/context7.nix)
+
+
+
+## programs\.context7\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -1358,6 +1874,135 @@ attribute set of string
 
 
 
+## programs\.deepl\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/deepl\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/deepl.nix)
+
+
+
+## programs\.deepl\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/deepl\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/deepl.nix)
+
+
+
+## programs\.deepl\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/deepl\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/deepl.nix)
+
+
+
+## programs\.deepl\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/deepl\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/deepl.nix)
+
+
+
+## programs\.deepl\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/deepl\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/deepl.nix)
+
+
+
 ## programs\.deepl\.passwordCommand
 
 
@@ -1617,6 +2262,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/esa\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/esa.nix)
+
+
+
+## programs\.esa\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/esa\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/esa.nix)
+
+
+
+## programs\.esa\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/esa\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/esa.nix)
+
+
+
+## programs\.esa\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/esa\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/esa.nix)
+
+
+
+## programs\.esa\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/esa\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/esa.nix)
+
+
+
+## programs\.esa\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -1890,6 +2664,135 @@ attribute set of string
 
 
 
+## programs\.everything\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/everything\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/everything.nix)
+
+
+
+## programs\.everything\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/everything\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/everything.nix)
+
+
+
+## programs\.everything\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/everything\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/everything.nix)
+
+
+
+## programs\.everything\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/everything\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/everything.nix)
+
+
+
+## programs\.everything\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/everything\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/everything.nix)
+
+
+
 ## programs\.everything\.passwordCommand
 
 
@@ -2156,6 +3059,135 @@ attribute set of string
 
 
 
+## programs\.fetch\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fetch\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fetch.nix)
+
+
+
+## programs\.fetch\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fetch\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fetch.nix)
+
+
+
+## programs\.fetch\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fetch\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fetch.nix)
+
+
+
+## programs\.fetch\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fetch\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fetch.nix)
+
+
+
+## programs\.fetch\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fetch\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fetch.nix)
+
+
+
 ## programs\.fetch\.passwordCommand
 
 
@@ -2415,6 +3447,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/filesystem\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/filesystem.nix)
+
+
+
+## programs\.filesystem\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/filesystem\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/filesystem.nix)
+
+
+
+## programs\.filesystem\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/filesystem\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/filesystem.nix)
+
+
+
+## programs\.filesystem\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/filesystem\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/filesystem.nix)
+
+
+
+## programs\.filesystem\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/filesystem\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/filesystem.nix)
+
+
+
+## programs\.filesystem\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -2760,6 +3921,135 @@ null
 
 
 
+## programs\.fluxcd-operator\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fluxcd-operator\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fluxcd-operator.nix)
+
+
+
+## programs\.fluxcd-operator\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fluxcd-operator\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fluxcd-operator.nix)
+
+
+
+## programs\.fluxcd-operator\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fluxcd-operator\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fluxcd-operator.nix)
+
+
+
+## programs\.fluxcd-operator\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fluxcd-operator\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fluxcd-operator.nix)
+
+
+
+## programs\.fluxcd-operator\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/fluxcd-operator\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/fluxcd-operator.nix)
+
+
+
 ## programs\.fluxcd-operator\.passwordCommand
 
 
@@ -3074,6 +4364,135 @@ string
 
 
 
+## programs\.forgejo\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/forgejo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/forgejo.nix)
+
+
+
+## programs\.forgejo\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/forgejo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/forgejo.nix)
+
+
+
+## programs\.forgejo\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/forgejo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/forgejo.nix)
+
+
+
+## programs\.forgejo\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/forgejo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/forgejo.nix)
+
+
+
+## programs\.forgejo\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/forgejo\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/forgejo.nix)
+
+
+
 ## programs\.forgejo\.passwordCommand
 
 
@@ -3340,6 +4759,135 @@ attribute set of string
 
 
 
+## programs\.freee\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/freee\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/freee.nix)
+
+
+
+## programs\.freee\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/freee\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/freee.nix)
+
+
+
+## programs\.freee\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/freee\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/freee.nix)
+
+
+
+## programs\.freee\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/freee\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/freee.nix)
+
+
+
+## programs\.freee\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/freee\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/freee.nix)
+
+
+
 ## programs\.freee\.passwordCommand
 
 
@@ -3599,6 +5147,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/git\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/git.nix)
+
+
+
+## programs\.git\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/git\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/git.nix)
+
+
+
+## programs\.git\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/git\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/git.nix)
+
+
+
+## programs\.git\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/git\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/git.nix)
+
+
+
+## programs\.git\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/git\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/git.nix)
+
+
+
+## programs\.git\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -3896,6 +5573,135 @@ string
 
 
 
+## programs\.gitea\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gitea\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gitea.nix)
+
+
+
+## programs\.gitea\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gitea\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gitea.nix)
+
+
+
+## programs\.gitea\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gitea\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gitea.nix)
+
+
+
+## programs\.gitea\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gitea\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gitea.nix)
+
+
+
+## programs\.gitea\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gitea\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gitea.nix)
+
+
+
 ## programs\.gitea\.passwordCommand
 
 
@@ -4186,6 +5992,135 @@ attribute set of string
 
 
 
+## programs\.github\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/github\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/github.nix)
+
+
+
+## programs\.github\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/github\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/github.nix)
+
+
+
+## programs\.github\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/github\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/github.nix)
+
+
+
+## programs\.github\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/github\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/github.nix)
+
+
+
+## programs\.github\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/github\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/github.nix)
+
+
+
 ## programs\.github\.passwordCommand
 
 
@@ -4445,6 +6380,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/grafana\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/grafana.nix)
+
+
+
+## programs\.grafana\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/grafana\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/grafana.nix)
+
+
+
+## programs\.grafana\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/grafana\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/grafana.nix)
+
+
+
+## programs\.grafana\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/grafana\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/grafana.nix)
+
+
+
+## programs\.grafana\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/grafana\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/grafana.nix)
+
+
+
+## programs\.grafana\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -4718,6 +6782,135 @@ attribute set of string
 
 
 
+## programs\.gsheets\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gsheets\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gsheets.nix)
+
+
+
+## programs\.gsheets\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gsheets\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gsheets.nix)
+
+
+
+## programs\.gsheets\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gsheets\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gsheets.nix)
+
+
+
+## programs\.gsheets\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gsheets\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gsheets.nix)
+
+
+
+## programs\.gsheets\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/gsheets\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/gsheets.nix)
+
+
+
 ## programs\.gsheets\.passwordCommand
 
 
@@ -4977,6 +7170,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/home-assistant\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/home-assistant.nix)
+
+
+
+## programs\.home-assistant\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/home-assistant\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/home-assistant.nix)
+
+
+
+## programs\.home-assistant\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/home-assistant\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/home-assistant.nix)
+
+
+
+## programs\.home-assistant\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/home-assistant\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/home-assistant.nix)
+
+
+
+## programs\.home-assistant\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/home-assistant\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/home-assistant.nix)
+
+
+
+## programs\.home-assistant\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -5299,6 +7621,135 @@ true
 
 
 
+## programs\.k8s\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/k8s\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/k8s.nix)
+
+
+
+## programs\.k8s\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/k8s\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/k8s.nix)
+
+
+
+## programs\.k8s\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/k8s\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/k8s.nix)
+
+
+
+## programs\.k8s\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/k8s\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/k8s.nix)
+
+
+
+## programs\.k8s\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/k8s\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/k8s.nix)
+
+
+
 ## programs\.k8s\.passwordCommand
 
 
@@ -5589,6 +8040,135 @@ attribute set of string
 
 
 
+## programs\.mastra\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/mastra\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/mastra.nix)
+
+
+
+## programs\.mastra\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/mastra\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/mastra.nix)
+
+
+
+## programs\.mastra\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/mastra\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/mastra.nix)
+
+
+
+## programs\.mastra\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/mastra\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/mastra.nix)
+
+
+
+## programs\.mastra\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/mastra\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/mastra.nix)
+
+
+
 ## programs\.mastra\.passwordCommand
 
 
@@ -5848,6 +8428,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/memory\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/memory.nix)
+
+
+
+## programs\.memory\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/memory\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/memory.nix)
+
+
+
+## programs\.memory\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/memory\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/memory.nix)
+
+
+
+## programs\.memory\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/memory\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/memory.nix)
+
+
+
+## programs\.memory\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/memory\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/memory.nix)
+
+
+
+## programs\.memory\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -6121,6 +8830,135 @@ attribute set of string
 
 
 
+## programs\.netdata\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/netdata\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/netdata.nix)
+
+
+
+## programs\.netdata\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/netdata\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/netdata.nix)
+
+
+
+## programs\.netdata\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/netdata\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/netdata.nix)
+
+
+
+## programs\.netdata\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/netdata\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/netdata.nix)
+
+
+
+## programs\.netdata\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/netdata\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/netdata.nix)
+
+
+
 ## programs\.netdata\.passwordCommand
 
 
@@ -6380,6 +9218,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/nixos\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/nixos.nix)
+
+
+
+## programs\.nixos\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/nixos\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/nixos.nix)
+
+
+
+## programs\.nixos\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/nixos\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/nixos.nix)
+
+
+
+## programs\.nixos\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/nixos\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/nixos.nix)
+
+
+
+## programs\.nixos\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/nixos\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/nixos.nix)
+
+
+
+## programs\.nixos\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -6653,6 +9620,135 @@ attribute set of string
 
 
 
+## programs\.notion\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/notion\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/notion.nix)
+
+
+
+## programs\.notion\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/notion\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/notion.nix)
+
+
+
+## programs\.notion\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/notion\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/notion.nix)
+
+
+
+## programs\.notion\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/notion\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/notion.nix)
+
+
+
+## programs\.notion\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/notion\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/notion.nix)
+
+
+
 ## programs\.notion\.passwordCommand
 
 
@@ -6912,6 +10008,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/perplexity\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/perplexity.nix)
+
+
+
+## programs\.perplexity\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/perplexity\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/perplexity.nix)
+
+
+
+## programs\.perplexity\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/perplexity\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/perplexity.nix)
+
+
+
+## programs\.perplexity\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/perplexity\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/perplexity.nix)
+
+
+
+## programs\.perplexity\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/perplexity\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/perplexity.nix)
+
+
+
+## programs\.perplexity\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -7213,6 +10438,135 @@ attribute set of string
 
 
 
+## programs\.playwright\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/playwright\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/playwright.nix)
+
+
+
+## programs\.playwright\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/playwright\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/playwright.nix)
+
+
+
+## programs\.playwright\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/playwright\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/playwright.nix)
+
+
+
+## programs\.playwright\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/playwright\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/playwright.nix)
+
+
+
+## programs\.playwright\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/playwright\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/playwright.nix)
+
+
+
 ## programs\.playwright\.passwordCommand
 
 
@@ -7472,6 +10826,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/sequential-thinking\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/sequential-thinking.nix)
+
+
+
+## programs\.sequential-thinking\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/sequential-thinking\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/sequential-thinking.nix)
+
+
+
+## programs\.sequential-thinking\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/sequential-thinking\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/sequential-thinking.nix)
+
+
+
+## programs\.sequential-thinking\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/sequential-thinking\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/sequential-thinking.nix)
+
+
+
+## programs\.sequential-thinking\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/sequential-thinking\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/sequential-thinking.nix)
+
+
+
+## programs\.sequential-thinking\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -7829,6 +11312,135 @@ attribute set of string
 
 
 
+## programs\.serena\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/serena\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/serena.nix)
+
+
+
+## programs\.serena\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/serena\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/serena.nix)
+
+
+
+## programs\.serena\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/serena\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/serena.nix)
+
+
+
+## programs\.serena\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/serena\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/serena.nix)
+
+
+
+## programs\.serena\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/serena\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/serena.nix)
+
+
+
 ## programs\.serena\.passwordCommand
 
 
@@ -7989,6 +11601,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${SLITE_API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slite\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slite.nix)
+
+
+
+## programs\.slite\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slite\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slite.nix)
+
+
+
+## programs\.slite\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slite\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slite.nix)
+
+
+
+## programs\.slite\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slite\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slite.nix)
+
+
+
+## programs\.slite\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/slite\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/slite.nix)
+
+
+
+## programs\.slite\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -8183,6 +11924,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/tavily\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/tavily.nix)
+
+
+
+## programs\.tavily\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/tavily\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/tavily.nix)
+
+
+
+## programs\.tavily\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/tavily\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/tavily.nix)
+
+
+
+## programs\.tavily\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/tavily\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/tavily.nix)
+
+
+
+## programs\.tavily\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/tavily\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/tavily.nix)
+
+
+
+## programs\.tavily\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -8449,6 +12319,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/terraform\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/terraform.nix)
+
+
+
+## programs\.terraform\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/terraform\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/terraform.nix)
+
+
+
+## programs\.terraform\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/terraform\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/terraform.nix)
+
+
+
+## programs\.terraform\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/terraform\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/terraform.nix)
+
+
+
+## programs\.terraform\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/terraform\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/terraform.nix)
+
+
+
+## programs\.terraform\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
@@ -8794,6 +12793,135 @@ attribute set of string
 
 
 
+## programs\.textlint\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/textlint\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/textlint.nix)
+
+
+
+## programs\.textlint\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/textlint\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/textlint.nix)
+
+
+
+## programs\.textlint\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/textlint\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/textlint.nix)
+
+
+
+## programs\.textlint\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/textlint\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/textlint.nix)
+
+
+
+## programs\.textlint\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/textlint\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/textlint.nix)
+
+
+
 ## programs\.textlint\.passwordCommand
 
 
@@ -9095,6 +13223,135 @@ attribute set of string
 ```nix
 { Authorization = "Bearer \${API_TOKEN}"; }
 
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/time\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/time.nix)
+
+
+
+## programs\.time\.oauth
+
+
+
+OAuth client settings for remote (http/sse) servers whose authorization
+server does not support dynamic client registration, such as Slack,
+GitHub, or Microsoft Entra ID\. Leave unset for servers that register
+clients automatically\.
+Client secrets are not configurable here because the Nix store is
+world-readable; enter them through the client instead (for example
+` claude mcp add --client-secret `)\.
+Each client supports a different subset of these settings; unsupported
+ones are dropped with a warning\.
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/time\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/time.nix)
+
+
+
+## programs\.time\.oauth\.authServerMetadataUrl
+
+
+
+Authorization server metadata URL, which skips discovery\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/time\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/time.nix)
+
+
+
+## programs\.time\.oauth\.callbackPort
+
+
+
+Fixed loopback port for the OAuth redirect\. Must match the redirect
+URI registered for the client ID\.
+
+
+
+*Type:*
+null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/time\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/time.nix)
+
+
+
+## programs\.time\.oauth\.clientId
+
+
+
+Pre-registered OAuth client ID\.
+
+
+
+*Type:*
+null or string
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/time\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/time.nix)
+
+
+
+## programs\.time\.oauth\.scopes
+
+
+
+Scopes to request instead of the ones the server advertises\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*

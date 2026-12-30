@@ -92,7 +92,10 @@ in
 
   config = lib.mkIf (servers != { }) {
     claude.code.mcpServers = lib.mapAttrs (
-      name: server: transformServer name (normalizeServer server)
+      name: server:
+      lib.warnIf ((server.oauth or { }) != { })
+        "mcp-servers: ${name}: oauth is dropped because devenv's claude.code.mcpServers has no OAuth option."
+        (transformServer name (normalizeServer server))
     ) servers;
   };
 }

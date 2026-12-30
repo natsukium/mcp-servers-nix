@@ -47,12 +47,155 @@ let
       }
     ) pairs;
 
-  passthrough = keys: {
-    inherit keys;
-    renderServer = _name: server: {
-      inherit server;
-      warnings = [ ];
-      assertions = [ ];
+  renderPassthrough = _name: server: {
+    inherit server;
+    warnings = [ ];
+    assertions = [ ];
+  };
+
+  oauthCanonicalKeys = [
+    "clientId"
+    "callbackPort"
+    "scopes"
+    "authServerMetadataUrl"
+  ];
+
+  joinScopes = lib.concatStringsSep " ";
+
+  # spec maps each canonical key to null (the client cannot express it) or
+  # { key; apply ? id; atServer ? false; }, where atServer places the value on
+  # the server entry instead of inside `oauth` (Codex scopes).
+  renderOAuth =
+    {
+      spec,
+      required ? null,
+      allowFalse ? false,
+      unsupportedReason ? null,
+    }:
+    name: server:
+    let
+      oauth = server.oauth or null;
+      isRemote = lib.elem (server.type or null) [
+        "http"
+        "sse"
+        "remote"
+      ];
+      empty = {
+        oauth = null;
+        atServer = { };
+        warnings = [ ];
+        assertions = [ ];
+      };
+      drop = msg: empty // { warnings = [ "mcp-servers: ${name}: ${msg}" ]; };
+
+      canonical = lib.filterAttrs (k: v: lib.elem k oauthCanonicalKeys && isSet oauth k) oauth;
+      native = lib.removeAttrs oauth oauthCanonicalKeys;
+      supported = lib.filterAttrs (k: _: spec.${k} != null) canonical;
+      unsupported = lib.attrNames (lib.removeAttrs canonical (lib.attrNames supported));
+      convert =
+        placeAtServer:
+        lib.mapAttrs' (k: v: lib.nameValuePair spec.${k}.key ((spec.${k}.apply or lib.id) v)) (
+          lib.filterAttrs (k: _: (spec.${k}.atServer or false) == placeAtServer) supported
+        );
+      inOAuth = convert false;
+      atServer = convert true;
+      rendered = native // inOAuth;
+      emit = rendered != { } && (required == null || rendered ? ${required});
+    in
+    if oauth == null || oauth == { } then
+      empty
+    else if unsupportedReason != null then
+      drop "${unsupportedReason} oauth was dropped."
+    else if !isRemote then
+      drop "oauth only applies to remote (http/sse) servers and was dropped."
+    else if oauth == false then
+      if allowFalse then
+        empty // { oauth = false; }
+      else
+        drop "'oauth = false' is not understood by this client and was dropped."
+    else
+      {
+        oauth = if emit then rendered else null;
+        inherit atServer;
+        warnings =
+          map (
+            k: "mcp-servers: ${name}: oauth.${k} is not supported by this client and was dropped."
+          ) unsupported
+          ++ lib.optional (!emit && rendered != { }) (
+            "mcp-servers: ${name}: oauth was omitted because this client requires oauth.${required}."
+          );
+        assertions =
+          lib.mapAttrsToList (k: _: {
+            assertion = !(native ? ${spec.${k}.key});
+            message = "mcp-servers: server '${name}' sets both 'oauth.${k}' and 'oauth.${spec.${k}.key}', which configure the same setting; use only one.";
+          }) (lib.filterAttrs (k: _: !(spec.${k}.atServer or false)) supported)
+          ++ lib.mapAttrsToList (key: _: {
+            assertion = !(server ? ${key});
+            message = "mcp-servers: server '${name}' sets both 'oauth.scopes' and '${key}', which configure the same setting; use only one.";
+          }) atServer;
+      };
+
+  withOAuth =
+    oauthArgs: render: name: server:
+    let
+      o = renderOAuth oauthArgs name server;
+      base = render name (lib.removeAttrs server [ "oauth" ]);
+    in
+    {
+      server = base.server // o.atServer // lib.optionalAttrs (o.oauth != null) { inherit (o) oauth; };
+      warnings = base.warnings ++ o.warnings;
+      assertions = base.assertions ++ o.assertions;
+    };
+
+  oauthSpecs = {
+    claude = {
+      spec = lib.genAttrs oauthCanonicalKeys (_: null);
+      unsupportedReason = "claude_desktop_config.json has no OAuth settings;";
+    };
+    claude-code.spec = {
+      clientId.key = "clientId";
+      callbackPort.key = "callbackPort";
+      scopes = {
+        key = "scopes";
+        apply = joinScopes;
+      };
+      authServerMetadataUrl.key = "authServerMetadataUrl";
+    };
+    codex.spec = {
+      clientId.key = "client_id";
+      callbackPort.key = "callback_port";
+      scopes = {
+        key = "scopes";
+        atServer = true;
+      };
+      authServerMetadataUrl = null;
+    };
+    opencode = {
+      spec = {
+        clientId.key = "client_id";
+        callbackPort.key = "callback_port";
+        scopes = {
+          key = "scope";
+          apply = joinScopes;
+        };
+        authServerMetadataUrl.key = "auth_server_metadata_url";
+      };
+      allowFalse = true;
+    };
+    vscode.spec = {
+      clientId.key = "clientId";
+      callbackPort = null;
+      scopes = null;
+      authServerMetadataUrl = null;
+    };
+    zed = {
+      spec = {
+        clientId.key = "client_id";
+        callbackPort = null;
+        scopes = null;
+        authServerMetadataUrl = null;
+      };
+      required = "client_id";
     };
   };
 
@@ -164,22 +307,34 @@ in
   flavors = {
     claude = {
       keys = [ "mcpServers" ];
-      renderServer = renderClaudeDesktopServer;
+      renderServer = withOAuth oauthSpecs.claude renderClaudeDesktopServer;
     };
-    claude-code = passthrough [ "mcpServers" ];
+    claude-code = {
+      keys = [ "mcpServers" ];
+      renderServer = withOAuth oauthSpecs.claude-code renderPassthrough;
+    };
     codex = {
       keys = [ "mcp_servers" ];
-      renderServer = renderCodexServer;
+      renderServer = withOAuth oauthSpecs.codex renderCodexServer;
     };
     opencode = {
       keys = [
         "mcp"
         "servers"
       ];
-      renderServer = renderOpenCodeServer;
+      renderServer = withOAuth oauthSpecs.opencode renderOpenCodeServer;
     };
-    vscode = passthrough [ "servers" ];
-    vscode-workspace = passthrough [ "servers" ];
-    zed = passthrough [ "context_servers" ];
+    vscode = {
+      keys = [ "servers" ];
+      renderServer = withOAuth oauthSpecs.vscode renderPassthrough;
+    };
+    vscode-workspace = {
+      keys = [ "servers" ];
+      renderServer = withOAuth oauthSpecs.vscode renderPassthrough;
+    };
+    zed = {
+      keys = [ "context_servers" ];
+      renderServer = withOAuth oauthSpecs.zed renderPassthrough;
+    };
   };
 }
