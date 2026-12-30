@@ -101,6 +101,7 @@ The output format adapts to the `flavor` option — see [Supported Flavors](#sup
 - [terraform](./modules/servers/terraform.nix)
 - [textlint](./modules/servers/textlint.nix)
 - [time](./modules/servers/time.nix)
+- [webrouter](./modules/servers/webrouter.nix) — keyless search and extraction from public URLs. The default launcher ignores environment credentials and dotenv files.
 
 ## Examples
 
