@@ -390,6 +390,101 @@ null
 
 
 
+## programs\.chronovm\.enable
+
+
+
+Whether to enable chronovm\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chronovm\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chronovm.nix)
+
+
+
+## programs\.chronovm\.headers
+
+
+
+HTTP headers for authentication\. Discovery, benchmark, and trial-key
+tools work without headers; full KVM microVM sandboxes use a Bearer
+API key from https://chronovm\.com/studio\.
+For security reasons, do not hardcode credentials in headers\.
+Use the client’s variable expansion syntax (e\.g\., ${VAR} for Claude Code;
+see docs/configuration-reference\.md for other clients)\.
+Set environment variables before launching the client instead\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{ Authorization = "Bearer \${CHRONOVM_API_KEY}"; }
+
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chronovm\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chronovm.nix)
+
+
+
+## programs\.chronovm\.url
+
+
+
+URL of the ChronoVM Streamable HTTP MCP server\.
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"https://chronovm.com/mcp"
+```
+
+*Declared by:*
+ - [\<mcp-servers-nix/modules/servers/chronovm\.nix>](https://github.com/natsukium/mcp-servers-nix/blob/main/modules/servers/chronovm.nix)
+
+
+
 ## programs\.clickup\.enable
 
 
